@@ -8,3 +8,4 @@ RUN ${ALLOW_USER} wp-content
 FROM mwaeckerlin/nginx
 ENV PHP_FPM_HOST="wordpress-php-fpm"
 COPY --from=wordpress /app /app
+COPY fastcgi-buffers.conf /etc/nginx.template/conf.d/fastcgi-buffers.conf

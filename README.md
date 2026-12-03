@@ -22,6 +22,11 @@ Exposes nginx on port `8080`.
 ## Configuration
 
 - `PHP_FPM_HOST`: the host of [mwaeckerlin/wordpress-php-fpm], default: `wordpress-php-fpm`, the service name in the examples. A stack that names the service `php-fpm`, the default up to 1.0.1, sets `PHP_FPM_HOST: php-fpm`.
+- `PHP_FPM_PORT`: the port of [mwaeckerlin/wordpress-php-fpm], default `9000`.
+
+The example `docker-compose.yml` publishes port `8123` on every address of the host, IPv4 and IPv6, as long as `BIND_ADDRESS` is unset or empty. `BIND_ADDRESS` limits it to one address of the host: `127.0.0.1` serves the local machine alone, an IPv6 address stands in brackets, such as `[::1]`. `0.0.0.0` publishes on every IPv4 address and on no IPv6 address.
+
+All features are listed in [FEATURES.md](FEATURES.md), all tests in [TESTS.md](TESTS.md); `npm test` runs them. The combination with [mwaeckerlin/wordpress-php-fpm] and a database is tested end to end in [mwaeckerlin/wordpress].
 
 
 ## Persistence and Volume
